@@ -1,3 +1,5 @@
+//This was mainly made with Claude AI.
+
 #include <iostream>
 
 #ifdef _WIN32
