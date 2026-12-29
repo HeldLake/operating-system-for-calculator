@@ -1,30 +1,35 @@
 #include <iostream>
 #include <cmath>
-//#include <windows.h>
-#include <unistd.h>
+//#include <windows.h>    //Windows
+#include <unistd.h>   //Linux
 
-static std::string calc = "> ";
+std::string calc = "> ";
+bool cmd = true;
+bool started = false;
 
 void terminal();
 void physik();
 void drawArt();
 void mathe();
+void terminalhelp();
+
+void clear(){
+    std::cout << "\033[2J\033[H\033[3J" << std::flush;
+}
 
 static void startupanim() {
 
     std::cout << "starting" << std::endl;
-    sleep(3);
-    system("clear");
+    sleep(3);   //s for linux, S for windows
+    clear();
     drawArt();
-    system("clear");
+    clear();
 
 }
 
 int main() {
 
-    bool started = false;
-
-    if (started == false) {
+     if (started == false) {
         startupanim();
     }
     started = true;
@@ -41,14 +46,25 @@ void terminal() {
     std::string input2;
 
     //std::cout << "1. Mathe\n2. Physik\n";
-    std::cout << calc;
-    std::cin >> input1;
+    //std::cout << calc;
+    //std::cin >> input1;
 
-    switch (input1) {
-        case 1: physik();
+    do{
 
-        case 2 : mathe();
+        std::cout << calc;
+        std::cin >> input1;
 
-    }
+        switch(input1){
 
+            case 9: clear();
+            case 0: terminalhelp();
+        }
+
+    }while(cmd);
+
+}
+
+void terminalhelp(){
+
+    std::cout << "Commands:\n1. Physik\n2. Mathe\n9. Clear\n\n";
 }
