@@ -36,6 +36,7 @@ int main() {
     if (started == 0) {
         started ++;
         startupanim();
+        std::cout << "0. Fur Hilfe." << std::endl;
          terminal();
     }
     started ++;
@@ -65,6 +66,9 @@ void terminal() {
             clear();
         }
         else if (input1 == 10) {
+            clear();
+            drawArt2();
+            sleep(2);
             exit(0);
         }
         else if (input1 == 0) {
@@ -80,5 +84,5 @@ void terminal() {
 
 void terminalhelp(){
 
-    std::cout << "Commands:\n1. Physik\n2. Mathe\n9. Clear\n\n";
+    std::cout << "Commands:\n1. Physik\n2. Mathe\n9. clear\n10.exit\n\n";
 }

@@ -1,6 +1,8 @@
 //
 // Created by heldlake on 12/28/26.
 //
+// This was the prototype that Claude extended.
+//
 #include <iostream>
 #include <cmath>
 #include "config.h"
