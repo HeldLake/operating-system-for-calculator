@@ -7,4 +7,5 @@ add_executable(operating-system-for-calculator main.cpp
         art.cpp
         art.cpp
         physik.cpp
-        mathe.cpp)
+        mathe.cpp
+        config.h)

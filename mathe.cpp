@@ -3,6 +3,7 @@
 //
 #include <iostream>
 #include <cmath>
+#include "config.h"
 
 
 void mathe() {

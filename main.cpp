@@ -2,14 +2,15 @@
 #include <cmath>
 //#include <windows.h>    //Windows
 #include <unistd.h>   //Linux
+#include "config.h"
 
-std::string calc = "> ";
+//std::string calc = "> ";
 bool cmd = true;
-bool started = false;
 
 void terminal();
 void physik();
 void drawArt();
+void drawArt2();
 void mathe();
 void terminalhelp();
 
@@ -20,21 +21,26 @@ void clear(){
 static void startupanim() {
 
     std::cout << "starting" << std::endl;
-    sleep(3);   //s for linux, S for windows
+    sleep(1);   //s for linux, S for windows
     clear();
     drawArt();
+    sleep(2);
     clear();
 
 }
 
 int main() {
 
-     if (started == false) {
-        startupanim();
-    }
-    started = true;
+    int started = 0;
 
-    terminal();
+    if (started == 0) {
+        started ++;
+        startupanim();
+         terminal();
+    }
+    started ++;
+
+    //terminal();
 
     return 0;
 }
@@ -54,10 +60,18 @@ void terminal() {
         std::cout << calc;
         std::cin >> input1;
 
-        switch(input1){
 
-            case 9: clear();
-            case 0: terminalhelp();
+        if (input1 == 9) {
+            clear();
+        }
+        else if (input1 == 10) {
+            exit(0);
+        }
+        else if (input1 == 0) {
+            terminalhelp();
+        }
+        else if (input1 == 1) {
+            physik();
         }
 
     }while(cmd);

@@ -3,12 +3,25 @@
 //
 #include <iostream>
 #include <cmath>
+#include "config.h"
 
+
+//std::string calc = "> ";
 
 void schwingungen();
+void clear();   //There is a function in main.cpp that clears the terminal when this is run.
 
 void physik() {
 
+    int inputp;
+
+    std::cout << "1. Schwingungen\n";
+    std::cout << calc;
+    std::cin >> inputp;
+
+    if (inputp == 1) {
+        schwingungen();
+    }
 
 
 }
