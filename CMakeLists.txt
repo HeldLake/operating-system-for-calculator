@@ -8,4 +8,7 @@ add_executable(operating-system-for-calculator main.cpp
         art.cpp
         physik.cpp
         mathe.cpp
-        config.h)
+        config.h
+        tinyexpr.cpp
+        tinyexpr.h
+        tinyexpr_repl.cpp)
