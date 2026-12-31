@@ -4,7 +4,8 @@
 // This file was made with the help of Claude.
 //
 #include <iostream>
-#include <limits>
+#include <cctype>
+#include <string>
 #include "config.h"
 
 void elektrischeFelder();
@@ -19,6 +20,19 @@ void clear();   //There is a function in main.cpp that clears the terminal when 
 void calculator(std::string line);
 void terminal();
 
+
+// True if the whole line is just an integer (a menu choice), e.g. "2" or " 11 ".
+// "2+3" or "sqrt(16)" return false, so they go to the calculator instead.
+static bool parseMenuNumber(const std::string& line, int& number) {
+    try {
+        size_t used = 0;
+        number = std::stoi(line, &used);
+        while (used < line.size() && std::isspace(static_cast<unsigned char>(line[used]))) ++used;
+        return used == line.size();
+    } catch (...) {
+        return false;   // no number at the start, e.g. "sqrt(16)" or ""
+    }
+}
 
 void physik() {
 
@@ -39,31 +53,17 @@ void physik() {
         //             "0. zuruck\n";
         std::cout << calcp;
 
+        std::string line;
+        if (!std::getline(std::cin, line)) return;   // end of input (Ctrl+D)
+
         int inputp;
-        std::string strinputp;
-
-        std::getline(std::cin, strinputp);
-        if (strinputp.size() == 1 || strinputp.size() == 2) {
-            inputp = stoi(strinputp);
-        }
-        else {
-            calculator(strinputp);
-        }
-
-
-
-
-
-        if (!(std::cin >> inputp)) {
-            if (std::cin.eof()) return;
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Invalid input\n";
-            continue;
+        if (!parseMenuNumber(line, inputp)) {
+            if (!line.empty()) calculator(line);     // not a menu number: calculate it
+            continue;                                // and show the prompt again
         }
 
         switch (inputp) {
-            case 0: terminal();
+            case 0: return;
             case 1: schwingungen(); break;
             case 2: wellen(); break;
             case 3: wellenoptik(); break;

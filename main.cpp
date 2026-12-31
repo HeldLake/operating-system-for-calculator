@@ -59,7 +59,7 @@ void terminal() {
         //Particularly proud of this:
 
         std::getline(std::cin, input2);
-        if (input2.size() == 1 || input2.size() == 2) {
+        if (input2.size() <= 2) {
             input1 = stoi(input2);
         }
         else {
@@ -73,7 +73,8 @@ void terminal() {
         }
         else if (input1 == 0) {
             clear();
-            drawArt2();
+            //drawArt2();
+            std::cout << "exiting" << std::endl;
             sleep(2);
             exit(0);
         }
@@ -82,6 +83,9 @@ void terminal() {
         }
         else if (input1 == 1) {
             physik();
+        }
+        else if (input1 == 2) {
+            mathe();
         }
 
     }while(cmd);

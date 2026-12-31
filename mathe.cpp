@@ -8,6 +8,6 @@
 
 void mathe() {
 
-
+    std::cout << "Work in Progress" << std::endl;
 
 }
