@@ -11,4 +11,4 @@ add_executable(operating-system-for-calculator main.cpp
         config.h
         tinyexpr.cpp
         tinyexpr.h
-        tinyexpr_repl.cpp)
+        tinyconnector.cpp)

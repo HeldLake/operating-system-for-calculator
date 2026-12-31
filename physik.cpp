@@ -16,6 +16,9 @@ void wellenoptik();
 void quantenphysik();
 void astrophysik();
 void clear();   //There is a function in main.cpp that clears the terminal when this is run.
+void calculator(std::string line);
+void terminal();
+
 
 void physik() {
 
@@ -27,13 +30,30 @@ void physik() {
                      "6. Elektrodynamik\n"
                      "7. Quantenphysik und Materie\n"
                      "8. Astrophysik\n";
+    std::cout << "11. clear\n"
+                 "0. zuruck\n";
+
 
     while (true) {
-        std::cout << "9. clear\n"
-                     "0. zuruck\n";
+        //std::cout << "11. clear\n"
+        //             "0. zuruck\n";
         std::cout << calcp;
 
         int inputp;
+        std::string strinputp;
+
+        std::getline(std::cin, strinputp);
+        if (strinputp.size() == 1 || strinputp.size() == 2) {
+            inputp = stoi(strinputp);
+        }
+        else {
+            calculator(strinputp);
+        }
+
+
+
+
+
         if (!(std::cin >> inputp)) {
             if (std::cin.eof()) return;
             std::cin.clear();
@@ -43,7 +63,7 @@ void physik() {
         }
 
         switch (inputp) {
-            case 0: return;
+            case 0: terminal();
             case 1: schwingungen(); break;
             case 2: wellen(); break;
             case 3: wellenoptik(); break;
@@ -52,7 +72,7 @@ void physik() {
             case 6: elektrodynamik(); break;
             case 7: quantenphysik(); break;
             case 8: astrophysik(); break;
-            case 9: clear(); break;
+            case 11: clear(); break;
             default: std::cout << "Invalid input\n";
         }
     }
