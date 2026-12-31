@@ -3,6 +3,7 @@
 //#include <windows.h>    //Windows
 #include <unistd.h>   //Linux
 #include "config.h"
+#include <string>
 
 //std::string calc = "> ";
 bool cmd = true;
