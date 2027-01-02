@@ -5,8 +5,6 @@
 #include "config.h"
 #include <string>
 
-//std::string calc = "> ";
-bool cmd = true;
 
 void terminal();
 void physik();
@@ -74,7 +72,7 @@ void terminal() {
         }
         else if (input1 == 0) {
             clear();
-            //drawArt2();
+            drawArt2();
             std::cout << "exiting" << std::endl;
             sleep(2);
             exit(0);
@@ -89,7 +87,7 @@ void terminal() {
             mathe();
         }
 
-    }while(cmd);
+    }while(true);
 
 }
 
